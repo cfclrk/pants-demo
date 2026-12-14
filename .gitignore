@@ -1,0 +1,28 @@
+.DS_Store
+
+# Pants workspace files
+/.pants.d
+/dist/
+
+# Python
+__pycache__/
+/python/.venv
+
+# clojure-lsp: keep its config, not its cache
+!/clojure/.lsp/
+/clojure/.lsp/*
+!/clojure/.lsp/config.edn
+
+# clj-kondo
+/clojure/.clj-kondo/*
+!/clojure/.clj-kondo/config.edn
+
+# Written by `pants repl`
+/.nrepl-port
+/.rebel_readline_history
+
+# AI
+/.agent-shell
+
+# My notes
+TODO.md

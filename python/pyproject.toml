@@ -1,0 +1,29 @@
+# This is not a real package: the name and version are only here because
+# PEP 621 requires them.
+[project]
+name = "pants-demo-python"
+version = "0"
+dependencies = [
+    "httpx"
+]
+
+[project.optional-dependencies]
+# Tools that Pants runs from the lockfile (see `install_from_resolve` in
+# pants.toml). These go here rather than in `[dependency-groups]`, which Pants
+# ignores.
+dev = ["mypy", "pytest"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle
+    "W",  # pycodestyle
+    "F",  # pyflakes
+    "I"   # isort
+]

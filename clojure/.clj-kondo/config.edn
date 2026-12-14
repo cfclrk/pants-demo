@@ -1,0 +1,7 @@
+;; clj-kondo settings for clojure-lsp. `pants lint` currently does not read this
+;; file; it only reads a .clj-kondo/ directory at the repository root.
+;;
+;; clojure/ is both clojure-lsp's project root and the source root, so linting
+;; the source root walks into this directory too, where clj-kondo copies the
+;; configuration and hook code that libraries ship. That code is not ours.
+{:exclude-files "(^|/)\\.clj-kondo/"}

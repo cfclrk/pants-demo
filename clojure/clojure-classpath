@@ -1,0 +1,93 @@
+#!/usr/bin/env -S python3 -I
+"""Print the classpath of this repo's Clojure code, for clojure-lsp.
+
+This script is referenced in the LSP config in clojure/.lsp/config.edn.
+
+The classpath is the source roots that Pants has (`pants roots`) in this
+directory, then the JARs of the `jvm-default` lockfile, each at its locked
+version. Nothing here is configured twice: the lockfile and the repositories are
+read from pants.toml.
+
+Pants can't export a JVM classpath, so the JARs are fetched by the Coursier
+binary that Pants exports (`pants export --export-bin=coursier`). It keeps its
+own cache, so each JAR is downloaded once more, the first time.
+"""
+
+import glob
+import os
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+RESOLVE = "jvm-default"
+
+# The directory of all the Clojure code: this script's.
+CLOJURE_DIR = Path(__file__).resolve().parent
+
+
+def build_root() -> Path:
+    """The Pants build root: the nearest directory above this script with a pants.toml."""
+    for directory in (CLOJURE_DIR, *CLOJURE_DIR.parents):
+        if (directory / "pants.toml").is_file():
+            return directory
+    sys.exit(f"No pants.toml in {CLOJURE_DIR} or any directory above it")
+
+
+ROOT = build_root()
+
+
+def run(*argv: str) -> str:
+    return subprocess.run(
+        argv,
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.PIPE,
+        text=True).stdout
+
+
+def coordinate(coord: dict) -> str:
+    spec = f"{coord['group']}:{coord['artifact']}:{coord['version']}"
+    if coord.get("classifier"):
+        spec += f",classifier={coord['classifier']}"
+    return spec
+
+
+def main() -> None:
+    with open(ROOT / "pants.toml", "rb") as f:
+        config = tomllib.load(f)
+    with open(ROOT / config["jvm"]["resolves"][RESOLVE], "rb") as f:
+        entries = tomllib.load(f)["entries"]
+
+    # Only the Clojure source roots: those of other languages (such as a python/
+    # root) have no Clojure code, and clojure-lsp would still scan them.
+    roots = [
+        str(ROOT / root)
+        for root in run("pants", "roots").split()
+        if (ROOT / root).resolve().is_relative_to(CLOJURE_DIR)
+    ]
+
+    run("pants", "export", "--export-bin=coursier")
+
+    coursier = glob.glob(str(ROOT / "dist/export/bins/coursier/cs-*"))[0]
+
+    repos = [f"--repository={repo}" for repo in config["coursier"]["repos"]]
+
+    # Every JAR of the lockfile, at its version, and nothing else: --intransitive
+    # applies to the one dependency that follows it.
+    coords = [arg for entry in entries for arg in ("--intransitive", coordinate(entry["coord"]))]
+
+    jars = run(
+        coursier,
+        "fetch",
+        "--quiet",
+        "--no-default",
+        *repos,
+        "--classpath",
+        *coords).strip()
+
+    print(os.pathsep.join([*roots, jars]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

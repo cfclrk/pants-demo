@@ -1,0 +1,76 @@
+[GLOBAL]
+pants_version = "2.33.2"
+# The pants CLI always prints this warning. The warning is about Pants
+# internals, not our code.
+ignore_warnings = ["$regex$This process \\(pid=\\d+\\) is multi-threaded"]
+plugins = ["pants-backend-clojure==0.4.0"]
+backend_packages = [
+  "pants.backend.python",
+  "pants.backend.python.providers.experimental.python_build_standalone",
+  "pants.backend.python.typecheck.mypy",
+  "pants.backend.experimental.python.lint.ruff.check",
+  "pants.backend.experimental.python.lint.ruff.format",
+  "pants.backend.build_files.fmt.ruff",
+  "pants_backend_clojure",
+]
+
+[source]
+root_patterns = ["/python", "/clojure"]
+
+#
+# Python
+#
+
+[python]
+interpreter_constraints = ["==3.14.4"]
+enable_resolves = true
+default_resolve = "python-default"
+
+[python.resolves]
+python-default = "python/default.lock"
+
+[python-infer]
+unowned_dependency_behavior = "error"
+
+[pytest]
+install_from_resolve = "python-default"
+
+[mypy]
+install_from_resolve = "python-default"
+config = "python/pyproject.toml"
+
+[update-build-files]
+formatter = "ruff"
+
+#
+# Clojure (and the JVM)
+#
+
+[jvm]
+jdk = "temurin:21"
+tool_jdk = "temurin:21"
+
+[jvm.resolves]
+jvm-default = "clojure/default.lock"
+
+[nrepl]
+# The nREPL that `pants repl --shell=nrepl` adds to the classpath. Keep it the
+# same as the `nrepl` jvm_artifact in clojure/BUILD (see there for why).
+version = "1.7.0"
+
+[coursier]
+repos = [
+  "https://repo.clojars.org/",
+  "https://repo1.maven.org/maven2",
+]
+# Pants 2.33 defaults to Coursier v2.1.24, which drops some transitive
+# dependencies from lockfiles (https://github.com/pantsbuild/pants/issues/22909).
+# The macOS arm64 entry needs its explicit URL, or Pants downloads the x86_64
+# binary. We should be able to remove this pin with Pants 2.35.
+version = "v2.1.27"
+known_versions = [
+  "v2.1.27|macos_x86_64|93ba2bf488a5b5d54fa4d3a3187334420a753fb6c752a54b1586a14a0c55ee6c|29088712",
+  "v2.1.27|macos_arm64|468a4c08483d77f8896b33bcf474e303f716ad43a3f7fb9639cc1112fca9dc1f|29095465|https://github.com/coursier/coursier/releases/download/v2.1.27/cs-aarch64-apple-darwin.gz",
+  "v2.1.27|linux_x86_64|9bf62b300a043260f39bc738ddb90dd02a1d2cc998931251614e1749d3231e07|30036399",
+  "v2.1.27|linux_arm64|dc85935416e54047233a9ffa449636b02673c5d8bbb6468e949f2f4350f80df1|29340146|https://github.com/coursier/coursier/releases/download/v2.1.27/cs-aarch64-pc-linux.gz",
+]

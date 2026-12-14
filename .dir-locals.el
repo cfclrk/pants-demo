@@ -1,0 +1,13 @@
+;; Emacs settings for this repository. See the Clojure section of README.md.
+
+((clojure-mode
+  . (;; The project root is where pants.toml is
+     (clojure-build-tool-files . ("pants.toml"))
+
+     ;; The command `cider-jack-in-clj' runs: an nREPL server with the classpath
+     ;; and JDK that Pants uses.
+     ;;
+     ;; `--no-pantsd' keeps this long-running process off the pantsd daemon, so
+     ;; other pants commands can run while the REPL is up.
+     (cider-jack-in-cmd
+      . "pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' clojure:nrepl clojure:cider-nrepl -- --middleware '[cider.nrepl/cider-middleware]'"))))

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#
+# Export the Pants resolve as a virtualenv and link it to python/.venv, the
+# path that editors and tools (pet, Pyright, VS Code, ...) look for.
+#
+# Pants puts the venv in a directory named after the exact Python version
+# (e.g. .../python-default/3.14.4/), so the symlink gives it a stable path.
+#
+# Re-run after `pants generate-lockfiles` or a Pants/Python upgrade.
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+resolve_dir=dist/export/python/virtualenvs/python-default
+
+# Remove old venvs so exactly one version directory exists afterwards.
+rm -rf "$resolve_dir"
+pants export --resolve=python-default
+
+venv=$(ls -d "$resolve_dir"/*/)
+ln -sfn "../${venv%/}" python/.venv
+echo "Linked python/.venv -> ../${venv%/}"

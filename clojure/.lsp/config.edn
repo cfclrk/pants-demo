@@ -1,0 +1,9 @@
+;; clojure-lsp settings for the Clojure code. See the Clojure section of
+;; README.md.
+;;
+;; Start clojure-lsp in this clojure/ directory, not at the repository root.
+
+{:project-specs [{:project-path "BUILD"
+                  :classpath-cmd ["./clojure-classpath"]}]
+ :clean {:ns-inner-blocks-indentation :next-line
+         :sort {:import-classes false}}}
