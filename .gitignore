@@ -24,5 +24,8 @@ __pycache__/
 # AI
 /.agent-shell
 
+# Vendored plugin I use on some branches
+/vendor/
+
 # My notes
 TODO.md

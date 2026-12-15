@@ -53,11 +53,6 @@ tool_jdk = "temurin:21"
 [jvm.resolves]
 jvm-default = "clojure/default.lock"
 
-[nrepl]
-# The nREPL that `pants repl --shell=nrepl` adds to the classpath. Keep it the
-# same as the `nrepl` jvm_artifact in clojure/BUILD (see there for why).
-version = "1.7.0"
-
 [coursier]
 repos = [
   "https://repo.clojars.org/",
