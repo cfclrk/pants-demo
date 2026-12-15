@@ -41,14 +41,15 @@ jobs:
       - name: Package
         run: "pants package ::"
 
-      - name: Smoke test PEX
+      - name: Smoke test the Python CLI
         run: "pants run python/py_demo:py-demo -- --foo bar"
 
-      # The Clojure backend has no `pants run` yet, so run the uberjar with the
-      # JDK that Pants downloaded.
-      - name: Smoke test uberjar
+      - name: Smoke test the Clojure CLI
         run: |
-          java=$(find ~/.cache/pants/named_caches/coursier/arc -path '*temurin21*' -path '*/bin/java' -type f | sort | tail -1)
+          java=$(find ~/.cache/pants/named_caches/coursier/arc \
+            -path '*temurin21*' \
+            -path '*/bin/java' \
+            -type f | sort | tail -1)
           "$java" -jar dist/clojure.clj_demo/clj-demo.jar --foo bar
 
       - name: Upload Pants log

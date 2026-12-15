@@ -18,8 +18,8 @@ jvm_artifact(
     version="3.13.1",
 )
 
-# cider-nrel: This is a development tool and nothing in clj_demo requires this.
-# It is needed only on the classpath of the nREPL server that editors start (see
+# cider-nrepl: This is a development tool; nothing in clj_demo requires this. It
+# is needed only on the classpath of the nREPL server that editors start (see
 # .dir-locals.el), which names it on its command line:
 #
 #      pants repl ... clojure:nrepl clojure:cider-nrepl
