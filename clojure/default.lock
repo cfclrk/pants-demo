@@ -6,110 +6,12 @@
 # {
 #   "version": 1,
 #   "generated_with_requirements": [
-#     "cider:cider-nrepl:0.65.1,url=not_provided,jar=not_provided",
 #     "clj-http:clj-http:3.13.1,url=not_provided,jar=not_provided",
-#     "nrepl:nrepl:1.7.0,url=not_provided,jar=not_provided",
 #     "org.clojure:clojure:1.12.8,url=not_provided,jar=not_provided"
 #   ]
 # }
 # --- END PANTS LOCKFILE METADATA ---
 
-[[entries]]
-file_name = "cider_cider-nrepl_0.65.1.jar"
-[[entries.directDependencies]]
-group = "cider"
-artifact = "orchard"
-version = "0.50.0"
-packaging = "jar"
-
-[[entries.directDependencies]]
-group = "compliment"
-artifact = "compliment"
-version = "0.8.2"
-packaging = "jar"
-
-[[entries.directDependencies]]
-group = "io.github.tonsky"
-artifact = "clj-reload"
-version = "1.0.0"
-packaging = "jar"
-
-[[entries.directDependencies]]
-group = "mx.cider"
-artifact = "logjam"
-version = "0.3.0"
-packaging = "jar"
-
-[[entries.directDependencies]]
-group = "nrepl"
-artifact = "nrepl"
-version = "1.7.0"
-packaging = "jar"
-
-[[entries.directDependencies]]
-group = "org.rksm"
-artifact = "suitable"
-version = "0.8.0"
-packaging = "jar"
-
-[[entries.dependencies]]
-group = "cider"
-artifact = "orchard"
-version = "0.50.0"
-packaging = "jar"
-
-[[entries.dependencies]]
-group = "compliment"
-artifact = "compliment"
-version = "0.8.2"
-packaging = "jar"
-
-[[entries.dependencies]]
-group = "io.github.tonsky"
-artifact = "clj-reload"
-version = "1.0.0"
-packaging = "jar"
-
-[[entries.dependencies]]
-group = "mx.cider"
-artifact = "logjam"
-version = "0.3.0"
-packaging = "jar"
-
-[[entries.dependencies]]
-group = "nrepl"
-artifact = "nrepl"
-version = "1.7.0"
-packaging = "jar"
-
-[[entries.dependencies]]
-group = "org.rksm"
-artifact = "suitable"
-version = "0.8.0"
-packaging = "jar"
-
-
-[entries.coord]
-group = "cider"
-artifact = "cider-nrepl"
-version = "0.65.1"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "c4df4b441dfaba32b860449b35bcd13b183eb46514bc15c02c20a874d11ee6f6"
-serialized_bytes_length = 346073
-[[entries]]
-directDependencies = []
-dependencies = []
-file_name = "cider_orchard_0.50.0.jar"
-
-[entries.coord]
-group = "cider"
-artifact = "orchard"
-version = "0.50.0"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "478efca1cdc46b7f8745fcab6b797ae26113ef3b7b4b76af24d2724262926e1d"
-serialized_bytes_length = 577854
 [[entries]]
 file_name = "clj-http_clj-http_3.13.1.jar"
 [[entries.directDependencies]]
@@ -286,58 +188,6 @@ packaging = "jar"
 [entries.file_digest]
 fingerprint = "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636"
 serialized_bytes_length = 61829
-[[entries]]
-directDependencies = []
-dependencies = []
-file_name = "compliment_compliment_0.8.2.jar"
-
-[entries.coord]
-group = "compliment"
-artifact = "compliment"
-version = "0.8.2"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "b21522209bddcec7a61e534b3df95aec515f21ead90e16f336128399ffbee946"
-serialized_bytes_length = 25266
-[[entries]]
-directDependencies = []
-dependencies = []
-file_name = "io.github.tonsky_clj-reload_1.0.0.jar"
-
-[entries.coord]
-group = "io.github.tonsky"
-artifact = "clj-reload"
-version = "1.0.0"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "71950c3919876196737a1a045787a41bbd792313fe5919d9d12b64fd88449a31"
-serialized_bytes_length = 18966
-[[entries]]
-directDependencies = []
-dependencies = []
-file_name = "mx.cider_logjam_0.3.0.jar"
-
-[entries.coord]
-group = "mx.cider"
-artifact = "logjam"
-version = "0.3.0"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "8759a84aff868d3ae3c0312297b97aa6c7fb8f93542b7f65964bf9913f4ae09f"
-serialized_bytes_length = 21003
-[[entries]]
-directDependencies = []
-dependencies = []
-file_name = "nrepl_nrepl_1.7.0.jar"
-
-[entries.coord]
-group = "nrepl"
-artifact = "nrepl"
-version = "1.7.0"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "d07390277190e0a974e1497fd4485005a4964f9f556a50bd530509f48ba65c1b"
-serialized_bytes_length = 105774
 [[entries]]
 file_name = "org.apache.httpcomponents_httpasyncclient_4.1.5.jar"
 [[entries.directDependencies]]
@@ -667,19 +517,6 @@ packaging = "jar"
 [entries.file_digest]
 fingerprint = "94cd99b6ea639641f37af4860a643b6ed399ee5a8be5d717cff0b663c8d75077"
 serialized_bytes_length = 636643
-[[entries]]
-directDependencies = []
-dependencies = []
-file_name = "org.rksm_suitable_0.8.0.jar"
-
-[entries.coord]
-group = "org.rksm"
-artifact = "suitable"
-version = "0.8.0"
-packaging = "jar"
-[entries.file_digest]
-fingerprint = "70d70e487c83870ad7330a8d9b87fafb9e828b5a2830f794a6496aee387cc89d"
-serialized_bytes_length = 25675
 [[entries]]
 file_name = "potemkin_potemkin_0.4.7.jar"
 [[entries.directDependencies]]

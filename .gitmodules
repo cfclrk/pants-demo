@@ -1,0 +1,3 @@
+[submodule "vendor/pants_backend_clojure"]
+	path = vendor/pants_backend_clojure
+	url = https://github.com/cfclrk/pants_backend_clojure.git

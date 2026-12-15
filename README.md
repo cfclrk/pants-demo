@@ -98,18 +98,26 @@ Start a Rebel Readline REPL, which has highlighting and completion:
 pants repl --shell=rebel 'clojure/**/*.clj'
 ```
 
-Start an nREPL server (see below for adding cider-nrepl middleware):
+Start an nREPL server:
 
 ```shell
-pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' clojure:nrepl
+pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj'
 ```
 
 Start an nREPL server with middleware from cider-nrepl:
 
 ```shell
-pants repl \
-      --shell=nrepl 'clojure/**/*.clj' clojure:nrepl clojure:cider-nrepl -- \
-      --middleware '[cider.nrepl/cider-middleware]'
+pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' \
+      --nrepl-extra-artifacts=cider:cider-nrepl:0.65.1 \
+      --nrepl-middleware=cider.nrepl/cider-middleware
+```
+
+Or alternatively, if everyone using the project wants the cider-nrepl middleware, the two nrepl options could be added to the `pants.toml`:
+
+```toml
+[nrepl]
+extra_artifacts = ["cider:cider-nrepl:0.65.1"]
+middleware = ["cider.nrepl/cider-middleware"]
 ```
 
 In Emacs, start a CIDER repl by running `M-x cider-jack-in-clj`. The [`.dir-local.el`](.dir-locals.el) customizes the command to run to start the CIDER repl.

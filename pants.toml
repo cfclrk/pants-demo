@@ -3,7 +3,11 @@ pants_version = "2.33.2"
 # The pants CLI always prints this warning. The warning is about Pants
 # internals, not our code.
 ignore_warnings = ["$regex$This process \\(pid=\\d+\\) is multi-threaded"]
-plugins = ["pants-backend-clojure==0.4.0"]
+# Use our fork of the Clojure backend as a submodule in vendor/
+pythonpath = ["%(buildroot)s/vendor/pants_backend_clojure/pants-plugins"]
+# The fork is a Pants repository of its own: ignore all of its files. Pants
+# loads the plugin through `pythonpath`, not as sources.
+pants_ignore.add = ["/vendor/"]
 backend_packages = [
   "pants.backend.python",
   "pants.backend.python.providers.experimental.python_build_standalone",
