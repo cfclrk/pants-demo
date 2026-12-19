@@ -47,8 +47,8 @@ formatter = "ruff"
 #
 
 [jvm]
-jdk = "temurin:21"
-tool_jdk = "temurin:21"
+jdk = "temurin:25"
+tool_jdk = "temurin:25"
 
 [jvm.resolves]
 jvm-default = "clojure/default.lock"

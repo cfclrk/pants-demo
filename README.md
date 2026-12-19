@@ -80,7 +80,12 @@ The Clojure backend has no `pants run` yet, so there's a little extra work here:
 
 ```shell
 pants package clojure/clj_demo:clj-demo
-JAVA=$(find ~/.cache/pants/named_caches/coursier/arc -path '*temurin21*' -path '*/bin/java' -type f | sort | tail -1)
+
+JAVA=$(find ~/.cache/pants/named_caches/coursier/arc \
+            -path '*temurin25*' \
+            -path '*/bin/java' \
+            -type f | sort | tail -1)
+
 "$JAVA" -jar dist/clojure.clj_demo/clj-demo.jar --foo bar
 ```
 
