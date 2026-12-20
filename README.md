@@ -50,10 +50,10 @@ python/export-venv
 
 This script:
 
-- Runs `pants export --resolve=python-default` to create a virtual environment in the `dist/` directory.
-- Creates a symlink to the venv `python/.venv`
+- Runs `pants export --resolve=python-default` to create a virtual environment. Pants creates the venv in the `dist` directory.
+- Creates a symlink to the venv at `python/.venv`
 
-Most tooling doesn't know how to find the virtual environment that Pants creates in the `dist/` directory, which is why the symlink is necessary. Re-run the script after changing dependencies or upgrading Python.
+Most tooling doesn't know how to find the virtual environment that Pants creates, which is the only reason for the symlink. Re-run the script after changing dependencies or upgrading Python.
 
 ### Dependencies
 
