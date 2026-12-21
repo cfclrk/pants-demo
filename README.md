@@ -106,7 +106,7 @@ pants repl --shell=rebel 'clojure/**/*.clj'
 Start an nREPL server:
 
 ```shell
-pants repl --shell=nrepl 'clojure/**/*.clj' clojure:nrepl
+pants repl --shell=nrepl 'clojure/**/*.clj'
 ```
 
 Start an nREPL server with middleware from cider-nrepl:
