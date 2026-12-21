@@ -24,7 +24,6 @@ jobs:
       - name: Checkout commit
         uses: actions/checkout@v7
 
-      # Installs Pants and restores its caches between runs.
       - name: Install Pants
         uses: pantsbuild/actions/init-pants@v11
         with:
@@ -41,12 +40,10 @@ jobs:
       - name: Package
         run: "pants package ::"
 
-      - name: Smoke test the Python CLI
+      - name: Smoke test the Python project
         run: "pants run python/py_demo:py-demo -- --foo bar"
 
-      # The Clojure backend has no `pants run`, so run the uberjar with the JDK
-      # Pants downloaded
-      - name: Smoke test the uberjar
+      - name: Smoke test the Clojure project
         run: |
           JAVA=$(find ~/.cache/pants/named_caches/coursier/arc \
             -path '*temurin25*' \

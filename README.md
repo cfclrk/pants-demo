@@ -66,9 +66,9 @@ python/export-venv        # Update your local venv
 
 ## Clojure
 
-Pants downloads the JDK specified in the `pants.toml`, so there is no need for a separate JDK installation. Clojure is specified as a `jvm_artifact` dependency in [`clojure/BUILD`](./clojure/BUILD).
+Pants downloads the JDK specified in the `pants.toml`, so there is no need for a separate JDK installation. Clojure itself is specified as a `jvm_artifact` dependency in [`clojure/BUILD`](./clojure/BUILD).
 
-Pants support for Clojure support comes from [pants-backend-clojure][], a third-party Pants plugin.
+Pants support for Clojure support comes from [pants-backend-clojure][], an experimental Pants plugin.
 
 All Clojure code and config is in the `clojure` directory.
 
@@ -76,7 +76,7 @@ All Clojure code and config is in the `clojure` directory.
 
 ### Run the sample CLI program
 
-The Clojure backend has no `pants run` yet, so there's a little extra work here:
+The Clojure backend does not implement `pants run` yet, so there's a little extra work here:
 
 ```shell
 pants package clojure/clj_demo:clj-demo
@@ -103,21 +103,21 @@ Start a Rebel Readline REPL, which has highlighting and completion:
 pants repl --shell=rebel 'clojure/**/*.clj'
 ```
 
-Start an nREPL server (see below for adding cider-nrepl middleware):
+Start an nREPL server:
 
 ```shell
-pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' clojure:nrepl
+pants repl --shell=nrepl 'clojure/**/*.clj' clojure:nrepl
 ```
 
 Start an nREPL server with middleware from cider-nrepl:
 
 ```shell
-pants repl \
-      --shell=nrepl 'clojure/**/*.clj' clojure:nrepl clojure:cider-nrepl -- \
+pants repl --shell=nrepl \
+      'clojure/**/*.clj' clojure:nrepl clojure:cider-nrepl -- \
       --middleware '[cider.nrepl/cider-middleware]'
 ```
 
-In Emacs, start a CIDER repl by running `M-x cider-jack-in-clj`. The [`.dir-local.el`](.dir-locals.el) customizes the command to run to start the CIDER repl.
+In Emacs, start a CIDER repl by running `M-x cider-jack-in-clj`. The [`.dir-local.el`](.dir-locals.el) customizes the jack-in command to properly start a CIDER repl.
 
 ### Development Experience
 
