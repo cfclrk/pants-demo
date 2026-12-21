@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout commit
         uses: actions/checkout@v7
+        with:
+          submodules: true
 
       - name: Install Pants
         uses: pantsbuild/actions/init-pants@v11

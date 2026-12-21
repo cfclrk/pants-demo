@@ -10,4 +10,4 @@
      ;; `--no-pantsd' keeps this long-running process off the pantsd daemon, so
      ;; other pants commands can run while the REPL is up.
      (cider-jack-in-cmd
-      . "pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' clojure:nrepl clojure:cider-nrepl -- --middleware '[cider.nrepl/cider-middleware]'"))))
+      . "pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' --nrepl-extra-artifacts=cider:cider-nrepl:0.65.1 --nrepl-middleware=cider.nrepl/cider-middleware"))))

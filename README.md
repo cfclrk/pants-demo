@@ -1,6 +1,8 @@
 # Pants Demo
 
-A sample Pants monorepo with Python and Clojure.
+A sample Pants monorepo with Python and Clojure. For Clojure, this uses [my fork][] of the experimental Clojure backend.
+
+[my fork]: https://github.com/cfclrk/pants_backend_clojure
 
 ## Working in the monorepo
 
@@ -112,9 +114,9 @@ pants repl --shell=nrepl 'clojure/**/*.clj'
 Start an nREPL server with middleware from cider-nrepl:
 
 ```shell
-pants repl --shell=nrepl \
-      'clojure/**/*.clj' clojure:nrepl clojure:cider-nrepl -- \
-      --middleware '[cider.nrepl/cider-middleware]'
+pants repl --shell=nrepl 'clojure/**/*.clj' \
+      --nrepl-extra-artifacts=cider:cider-nrepl:0.65.1 \
+      --nrepl-middleware=cider.nrepl/cider-middleware
 ```
 
 In Emacs, start a CIDER repl by running `M-x cider-jack-in-clj`. The [`.dir-local.el`](.dir-locals.el) customizes the jack-in command to properly start a CIDER repl.
