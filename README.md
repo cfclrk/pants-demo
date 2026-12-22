@@ -96,25 +96,25 @@ JAVA=$(find ~/.cache/pants/named_caches/coursier/arc \
 Start a standard Clojure CLI repl:
 
 ```shell
-pants repl --shell=clojure 'clojure/**/*.clj'
+pants repl --shell=clojure clojure::
 ```
 
 Start a Rebel Readline REPL, which has highlighting and completion:
 
 ```shell
-pants repl --shell=rebel 'clojure/**/*.clj'
+pants repl --shell=rebel clojure::
 ```
 
 Start an nREPL server:
 
 ```shell
-pants repl --shell=nrepl 'clojure/**/*.clj'
+pants repl --shell=nrepl clojure::
 ```
 
 Start an nREPL server with middleware from cider-nrepl:
 
 ```shell
-pants repl --shell=nrepl 'clojure/**/*.clj' \
+pants repl --shell=nrepl clojure:: \
       --nrepl-extra-artifacts=cider:cider-nrepl:0.65.1 \
       --nrepl-middleware=cider.nrepl/cider-middleware
 ```
