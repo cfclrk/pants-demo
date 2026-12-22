@@ -10,4 +10,8 @@
      ;; `--no-pantsd' keeps this long-running process off the pantsd daemon, so
      ;; other pants commands can run while the REPL is up.
      (cider-jack-in-cmd
-      . "pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' --nrepl-extra-artifacts=cider:cider-nrepl:0.65.1 --nrepl-middleware=cider.nrepl/cider-middleware"))))
+      . "pants --no-pantsd repl --shell=nrepl 'clojure/**/*.clj' --nrepl-extra-artifacts=cider:cider-nrepl:0.65.1 --nrepl-middleware=cider.nrepl/cider-middleware")))
+
+ (python-base-mode
+  . (;; Tells pet where the python virtual environment is
+     (pet-venv-dir-names . ("dist/export/python/virtualenvs/python-default/3.14.4/")))))

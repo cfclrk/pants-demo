@@ -47,13 +47,13 @@ Set your Python LSP server's project root to the `python` directory (not the git
 To generate a local Python virtual environment:
 
 ```shell
-python/export-venv
+pants export --resolve=python-default
 ```
 
-This script:
+That creates a virtual environment in `dist/export/python/virtualenvs/python-default`. Many editors won't automatically find that, so some options are:
 
-- Runs `pants export --resolve=python-default` to create a virtual environment. Pants creates the venv in the `dist` directory.
-- Creates a symlink to the venv at `python/.venv`
+- Create a symlink to the venv at `python/.venv`
+- Emacs: if you use [pet](https://github.com/wyuenho/emacs-pet), the [`.dir-locals.el`](.dir-locals.el) sets the path.
 
 Most tooling doesn't know how to find the virtual environment that Pants creates, which is the only reason for the symlink. Re-run the script after changing dependencies or upgrading Python.
 
