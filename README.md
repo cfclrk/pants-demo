@@ -62,8 +62,8 @@ Most tooling doesn't know how to find the virtual environment that Pants creates
 Python dependencies are defined in `python/pyproject.toml`. After adding or changing a dependency, run:
 
 ```shell
-pants generate-lockfiles  # Lock the new deps in python/default.lock
-python/export-venv        # Update your local venv
+pants generate-lockfiles               # Lock deps in python/default.lock
+pants export --resolve=python-default  # Regenerate the venv
 ```
 
 ## Clojure
