@@ -53,7 +53,7 @@ pants export --resolve=python-default
 That creates a virtual environment in `dist/export/python/virtualenvs/python-default`. Many editors won't automatically find that, so some options are:
 
 - Create a symlink to the venv at `python/.venv`
-- Emacs: if you use [pet](https://github.com/wyuenho/emacs-pet), the [`.dir-locals.el`](.dir-locals.el) sets the path.
+- Emacs: if you use [pet](https://github.com/wyuenho/emacs-pet), the [`.dir-locals.el`](.dir-locals.el) sets the path. There is an open issue <https://github.com/wyuenho/emacs-pet/issues/99> in pet to automatically handle Pants repos.
 
 Most tooling doesn't know how to find the virtual environment that Pants creates, which is the only reason for the symlink. Re-run the script after changing dependencies or upgrading Python.
 
