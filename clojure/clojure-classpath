@@ -8,12 +8,12 @@ directory, then the JARs of the `jvm-default` lockfile, each at its locked
 version. Nothing here is configured twice: the lockfile and the repositories are
 read from pants.toml.
 
-Pants can't export a JVM classpath, so the JARs are fetched by the Coursier
-binary that Pants exports (`pants export --export-bin=coursier`). It keeps its
-own cache, so each JAR is downloaded once more, the first time.
+Pants can't export a JVM classpath, so this looks for the JARs in the cache where
+Pants keeps its downloads. That layout is internal to Pants and may change. This
+script downloads nothing: if a JAR is missing, it says which command fetches it.
 """
 
-import glob
+import hashlib
 import os
 import subprocess
 import sys
@@ -37,20 +37,32 @@ def build_root() -> Path:
 ROOT = build_root()
 
 
-def run(*argv: str) -> str:
+def pants_roots() -> list[str]:
     return subprocess.run(
-        argv,
+        ["pants", "roots"],
         cwd=ROOT,
         check=True,
         stdout=subprocess.PIPE,
-        text=True).stdout
+        text=True).stdout.split()
 
 
-def coordinate(coord: dict) -> str:
-    spec = f"{coord['group']}:{coord['artifact']}:{coord['version']}"
-    if coord.get("classifier"):
-        spec += f",classifier={coord['classifier']}"
-    return spec
+def jar_cache(repos: list[str]) -> Path:
+    """Where Pants has Coursier keep JARs: `CoursierSetup` in Pants' coursier_setup.py."""
+    cache_home = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    key = hashlib.sha256("".join(repos).encode()).hexdigest()
+    return cache_home / "pants/named_caches/coursier" / key / "jdk"
+
+
+def find_jar(cache: Path, repos: list[str], coord: dict) -> Path | None:
+    """The cached JAR, from whichever repository it came: the lockfile doesn't say."""
+    group, artifact, version = coord["group"], coord["artifact"], coord["version"]
+    classifier = f"-{coord['classifier']}" if coord.get("classifier") else ""
+    path = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}{classifier}.jar"
+    for repo in repos:
+        jar = cache / repo.rstrip("/").replace("://", "/") / path
+        if jar.is_file():
+            return jar
+    return None
 
 
 def main() -> None:
@@ -63,30 +75,30 @@ def main() -> None:
     # root) have no Clojure code, and clojure-lsp would still scan them.
     roots = [
         str(ROOT / root)
-        for root in run("pants", "roots").split()
+        for root in pants_roots()
         if (ROOT / root).resolve().is_relative_to(CLOJURE_DIR)
     ]
 
-    run("pants", "export", "--export-bin=coursier")
+    repos = config["coursier"]["repos"]
+    cache = jar_cache(repos)
+    jars = []
+    missing = []
+    for entry in entries:
+        coord = entry["coord"]
+        jar = find_jar(cache, repos, coord)
+        if jar:
+            jars.append(str(jar))
+        else:
+            missing.append(f"  {coord['group']}:{coord['artifact']}:{coord['version']}")
 
-    coursier = glob.glob(str(ROOT / "dist/export/bins/coursier/cs-*"))[0]
+    if missing:
+        sys.exit("\n".join([
+            f"{len(missing)} of the {len(entries)} JARs in the lockfile are not in Pants' cache ({cache}):",
+            *missing,
+            "Run `pants lint clojure::` to fetch them, then restart clojure-lsp.",
+        ]))
 
-    repos = [f"--repository={repo}" for repo in config["coursier"]["repos"]]
-
-    # Every JAR of the lockfile, at its version, and nothing else: --intransitive
-    # applies to the one dependency that follows it.
-    coords = [arg for entry in entries for arg in ("--intransitive", coordinate(entry["coord"]))]
-
-    jars = run(
-        coursier,
-        "fetch",
-        "--quiet",
-        "--no-default",
-        *repos,
-        "--classpath",
-        *coords).strip()
-
-    print(os.pathsep.join([*roots, jars]))
+    print(os.pathsep.join([*roots, *jars]))
 
 
 if __name__ == "__main__":

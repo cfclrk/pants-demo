@@ -123,9 +123,7 @@ In Emacs, start a CIDER repl by running `M-x cider-jack-in-clj`. The [`.dir-loca
 
 ### Development Experience
 
-Set your Clojure LSP server's project root to the `clojure` directory (not the git repo root).
-
-clojure-lsp gets its classpath by running a script [`clojure/clojure-classpath`](clojure/clojure-classpath). The script needs `python3` on your `PATH`.
+Set your Clojure LSP server's project root to the `clojure` directory (not the git repo root). `clojure-lsp` currently gets its classpath via [a script](clojure/clojure-classpath), because the clojure backend hasn't yet implemented a way to export the classpath. The script requires `python3` on you PATH.
 
 `pants lint` and `pants fmt` only read clj-kondo and cljfmt config at the repository root, while clojure-lsp reads it from `clojure/`. [`clojure/.clj-kondo/config.edn`](clojure/.clj-kondo/config.edn) is for clojure-lsp only: it stops clojure-lsp from linting the hook code that clj-kondo copies into that directory.
 
